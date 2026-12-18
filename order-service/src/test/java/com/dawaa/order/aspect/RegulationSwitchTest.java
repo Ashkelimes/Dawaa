@@ -30,7 +30,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
         "dawaa.regulation.prescription.enabled=false",
-        "dawaa.regulation.dispensing-limit.enabled=false"
+        "dawaa.regulation.dispensing-limit.enabled=false",
+        "dawaa.payment-retry.enabled=false"
 })
 @AutoConfigureMockMvc
 class RegulationSwitchTest {
@@ -61,6 +62,7 @@ class RegulationSwitchTest {
     void switchedOffAspectsAreNotCreated() {
         assertThat(context.getBeansOfType(PrescriptionAspect.class)).isEmpty();
         assertThat(context.getBeansOfType(DispensingLimitAspect.class)).isEmpty();
+        assertThat(context.getBeansOfType(PaymentRetryAspect.class)).isEmpty();
     }
 
     @Test
