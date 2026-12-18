@@ -81,4 +81,9 @@ public class CheckoutService {
         cartItemRepository.deleteByCustomerId(customerId);
         return order;
     }
+
+    @RequiresRole(Role.CUSTOMER)
+    public List<Order> orderHistory(Long customerId) {
+        return orderRepository.findByCustomerIdOrderByCreatedAtDesc(customerId);
+    }
 }
