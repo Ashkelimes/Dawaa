@@ -1,6 +1,7 @@
 package com.dawaa.order.service;
 
 import com.dawaa.common.annotation.DispensingLimit;
+import com.dawaa.common.annotation.ReleaseStockOnFailure;
 import com.dawaa.common.annotation.RequiresPrescription;
 import com.dawaa.common.annotation.RequiresRole;
 import com.dawaa.common.annotation.Role;
@@ -31,19 +32,23 @@ public class CheckoutService {
     private final CatalogClient catalogClient;
     private final PaymentService paymentService;
     private final CartService cartService;
+    private final CheckoutState checkoutState;
 
     public CheckoutService(CartItemRepository cartItemRepository, OrderRepository orderRepository,
-                           CatalogClient catalogClient, PaymentService paymentService, CartService cartService) {
+                           CatalogClient catalogClient, PaymentService paymentService, CartService cartService,
+                           CheckoutState checkoutState) {
         this.cartItemRepository = cartItemRepository;
         this.orderRepository = orderRepository;
         this.catalogClient = catalogClient;
         this.paymentService = paymentService;
         this.cartService = cartService;
+        this.checkoutState = checkoutState;
     }
 
     @RequiresRole(Role.CUSTOMER)
     @RequiresPrescription
     @DispensingLimit
+    @ReleaseStockOnFailure
     @Transactional
     public Order checkout(Long customerId, String address) {
         if (address == null || address.isBlank()) {
@@ -62,6 +67,7 @@ public class CheckoutService {
             stockItems.add(new StockItem(item.getDrugId(), item.getQuantity()));
         }
         catalogClient.reserveStock(new ReserveRequest(orderRef, stockItems));
+        checkoutState.setReservedOrderRef(orderRef);
 
         BigDecimal total = cartService.total(cartItems);
         String paymentRef = paymentService.charge(orderRef, total);
