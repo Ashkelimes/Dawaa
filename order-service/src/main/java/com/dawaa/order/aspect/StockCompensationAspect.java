@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
-@Order(4)
+@Order(6)
 @ConditionalOnProperty(name = "dawaa.stock-compensation.enabled", havingValue = "true", matchIfMissing = true)
 public class StockCompensationAspect {
 

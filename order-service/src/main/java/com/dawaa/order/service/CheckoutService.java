@@ -1,5 +1,6 @@
 package com.dawaa.order.service;
 
+import com.dawaa.common.annotation.ComplianceAudit;
 import com.dawaa.common.annotation.DispensingLimit;
 import com.dawaa.common.annotation.ReleaseStockOnFailure;
 import com.dawaa.common.annotation.RequiresPrescription;
@@ -49,6 +50,7 @@ public class CheckoutService {
     @RequiresPrescription
     @DispensingLimit
     @ReleaseStockOnFailure
+    @ComplianceAudit(action = "DISPENSE")
     @Transactional
     public Order checkout(Long customerId, String address) {
         if (address == null || address.isBlank()) {
