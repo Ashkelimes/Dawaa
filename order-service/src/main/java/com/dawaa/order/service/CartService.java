@@ -1,5 +1,6 @@
 package com.dawaa.order.service;
 
+import com.dawaa.common.annotation.DispensingLimit;
 import com.dawaa.common.annotation.RequiresPrescription;
 import com.dawaa.common.annotation.RequiresRole;
 import com.dawaa.common.annotation.Role;
@@ -29,6 +30,7 @@ public class CartService {
 
     @RequiresRole(Role.CUSTOMER)
     @RequiresPrescription
+    @DispensingLimit
     @Transactional
     public CartResponse addToCart(Long customerId, Long drugId, int qty) {
         if (drugId == null || qty < 1) {

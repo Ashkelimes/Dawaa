@@ -29,7 +29,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
-        "dawaa.regulation.prescription.enabled=false"
+        "dawaa.regulation.prescription.enabled=false",
+        "dawaa.regulation.dispensing-limit.enabled=false"
 })
 @AutoConfigureMockMvc
 class RegulationSwitchTest {
@@ -59,6 +60,7 @@ class RegulationSwitchTest {
     @Test
     void switchedOffAspectsAreNotCreated() {
         assertThat(context.getBeansOfType(PrescriptionAspect.class)).isEmpty();
+        assertThat(context.getBeansOfType(DispensingLimitAspect.class)).isEmpty();
     }
 
     @Test
@@ -67,7 +69,8 @@ class RegulationSwitchTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"drugId\":3,\"qty\":1}"))
                 .andExpect(status().isOk())
-                .andExpect(header().string("X-Aspect-Trace", not(containsString("Prescription"))));
+                .andExpect(header().string("X-Aspect-Trace", not(containsString("Prescription"))))
+                .andExpect(header().string("X-Aspect-Trace", not(containsString("DispensingLimit"))));
 
         verify(prescriptionClient, never()).coverage(any(), any());
     }
