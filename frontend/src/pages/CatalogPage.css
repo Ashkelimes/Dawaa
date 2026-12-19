@@ -4,7 +4,6 @@
 .catalog header .link { margin-left: auto; }
 .search { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .search input { flex: 1; min-width: 12rem; }
-.search select { padding: 0.6rem; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; }
 .catalog table { width: 100%; border-collapse: collapse; background: #fff; }
 .catalog th, .catalog td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .catalog th { font-size: 0.85rem; color: var(--muted); }

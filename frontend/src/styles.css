@@ -3,8 +3,11 @@
   --ink: #17302d;
   --muted: #5d7570;
   --brand: #0e6b5c;
+  --brand-dark: #0a5247;
+  --brand-tint: #e3f1ee;
   --line: #c9d8d4;
   --bad: #a8261f;
+  --bad-dark: #821c16;
   --bad-bg: #fbeceb;
   --ok: #17663a;
   --ok-bg: #e3f3e9;
@@ -17,11 +20,85 @@ h1 { margin: 0; font-size: 2.4rem; letter-spacing: -0.02em; color: var(--brand);
 .login { max-width: 22rem; margin: 6rem auto; padding: 0 1rem; }
 form { display: grid; gap: 1rem; }
 label { display: grid; gap: 0.25rem; font-weight: 600; }
-input { padding: 0.6rem; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
-button { padding: 0.6rem 1rem; border: 0; border-radius: 4px; background: var(--brand); color: #fff; font: inherit; cursor: pointer; }
-button:disabled { opacity: 0.6; cursor: wait; }
-button.link { background: none; color: var(--brand); text-decoration: underline; padding: 0.4rem 0.5rem; }
 :focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* ---- Form controls: one look for every input, dropdown and file picker ---- */
+input, select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+input:hover, select:hover { border-color: var(--brand); }
+select {
+  appearance: none;
+  padding-right: 2.3rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230e6b5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 0.8rem;
+}
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; padding: 0; accent-color: var(--brand); }
+input[type="file"] { padding: 0.4rem; }
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { background: var(--brand-tint); }
+
+/* The OPEN dropdown list: styled where customizable selects are supported (Chrome and Edge 135+, Safari 27).
+   Other browsers (e.g. Firefox) keep their normal system list; the closed box above is styled everywhere. */
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { min-width: 12rem; padding-right: 0.7rem; background-image: none; } /* arrow comes from ::picker-icon */
+  select::picker-icon { color: var(--brand); transition: rotate 0.15s; }
+  select:open::picker-icon { rotate: 180deg; }
+  select::picker(select) {
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(23, 48, 45, 0.15);
+  }
+  option { padding: 0.5rem 0.7rem; border-radius: 4px; cursor: pointer; }
+  option:hover, option:focus-visible { background: var(--brand-tint); }
+  option:checked { color: var(--brand); font-weight: 600; }
+  option::checkmark { color: var(--brand); }
+}
+
+/* ---- Buttons: filled = main action, .link = secondary (outlined), .danger = destructive ---- */
+button {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover:not(:disabled) { background: var(--brand-dark); border-color: var(--brand-dark); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.link { background: #fff; color: var(--brand); }
+button.link:hover:not(:disabled) { background: var(--brand-tint); border-color: var(--brand); }
+button.danger { background: var(--bad); border-color: var(--bad); }
+button.danger:hover:not(:disabled) { background: var(--bad-dark); border-color: var(--bad-dark); }
+td button.link { padding: 0.25rem 0.7rem; font-size: 0.85rem; }     /* Edit, Set inside tables */
+header button.link { padding: 0.3rem 0.8rem; font-size: 0.9rem; }  /* Back to menu, Log out */
+.login button.link { border-color: transparent; background: none; font-weight: normal; text-decoration: underline; }
+.login button.link:hover:not(:disabled) { background: none; border-color: transparent; }
 
 .error { padding: 0.6rem 0.8rem; border-left: 4px solid var(--bad); background: var(--bad-bg); color: var(--bad); }
 .info { margin: 0; color: var(--ok); }
@@ -35,4 +112,7 @@ button.link { background: none; color: var(--brand); text-decoration: underline;
 
 .home { max-width: 52rem; margin: 0 auto; padding: 1rem; }
 .home header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.home header button.link { margin-left: 0.75rem; }
+.home ul { padding-left: 1.2rem; }
+.home li { margin: 0.5rem 0; }
 .badge { margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.8rem; background: #f0b429; color: #3b2a00; }

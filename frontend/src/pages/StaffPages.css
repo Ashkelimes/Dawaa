@@ -8,8 +8,6 @@
 .review-card fieldset { border: 1px solid var(--line); border-radius: 4px; }
 .check { display: flex; align-items: center; gap: 0.5rem; font-weight: normal; }
 .note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-button.danger { background: var(--bad); }
-.staff select { padding: 0.6rem; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; }
 .staff table { width: 100%; border-collapse: collapse; background: #fff; }
 .staff th, .staff td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
 .staff th { font-size: 0.85rem; color: var(--muted); }
