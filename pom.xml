@@ -29,6 +29,7 @@
     <modules>
         <module>dawaa-common</module>
         <module>eureka-server</module>
+        <module>user-service</module>
     </modules>
 
     <dependencyManagement>
@@ -50,4 +51,5 @@
     </dependencyManagement>
 
 </project>
+
 
