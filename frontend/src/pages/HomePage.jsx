@@ -1,14 +1,22 @@
 import { USE_MOCK } from "../api";
 import TraceLabel from "../components/TraceLabel";
 
-// Placeholder shown after login. Each item here becomes a real page in the next steps.
+// Menu shown after login. An item with a "page" is a button that opens that page;
+// items without one are still to build. Each new screen: add its page name here.
 const SCREENS = {
-  CUSTOMER: ["Catalog (UC-03)", "Upload prescription (UC-04)", "My prescriptions (UC-05)", "Cart (UC-06)", "Checkout (UC-07)", "My orders (UC-08)"],
-  PHARMACIST: ["Pending prescriptions (UC-09)"],
-  ADMIN: ["Drugs and stock (UC-10)", "Audit log (UC-11)"],
+  CUSTOMER: [
+    { label: "Catalog (UC-03)", page: "catalog" },
+    { label: "Upload prescription (UC-04)" },
+    { label: "My prescriptions (UC-05)" },
+    { label: "Cart (UC-06)" },
+    { label: "Checkout (UC-07)" },
+    { label: "My orders (UC-08)" },
+  ],
+  PHARMACIST: [{ label: "Pending prescriptions (UC-09)" }],
+  ADMIN: [{ label: "Drugs and stock (UC-10)" }, { label: "Audit log (UC-11)" }],
 };
 
-export default function HomePage({ session, onLogout }) {
+export default function HomePage({ session, onLogout, onNavigate }) {
   return (
     <main className="home">
       <header>
@@ -23,10 +31,16 @@ export default function HomePage({ session, onLogout }) {
       </header>
 
       <h2>Logged in as {session.role.toLowerCase()}</h2>
-      <p>Screens still to build for this role:</p>
+      <p>Screens for this role (plain text = still to build):</p>
       <ul>
-        {SCREENS[session.role].map((name) => (
-          <li key={name}>{name}</li>
+        {SCREENS[session.role].map((screen) => (
+          <li key={screen.label}>
+            {screen.page ? (
+              <button className="link" onClick={() => onNavigate(screen.page)}>{screen.label}</button>
+            ) : (
+              screen.label
+            )}
+          </li>
         ))}
       </ul>
       <TraceLabel trace={session.trace} />

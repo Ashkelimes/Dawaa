@@ -5,4 +5,15 @@ export const users = [
   { userId: 2, fullName: "Demo Pharmacist", email: "pharmacist@dawaa.com", password: "pharmacist123", role: "PHARMACIST" },
   { userId: 3, fullName: "Demo Admin", email: "admin@dawaa.com", password: "admin123", role: "ADMIN" },
 ];
-// Next steps add: drugs, prescriptions, cart, orders, auditLog ...
+
+// Same six drugs and fields as Member 2's DataSeeder (catalog-service).
+// classification: OTC | PRESCRIPTION_ONLY | CONTROLLED. maxQtyPer30Days only for CONTROLLED.
+export const drugs = [
+  { id: 1, name: "Panadol 500mg", category: "Pain relief", price: 35.0, classification: "OTC", maxQtyPer30Days: null, stock: 200 },
+  { id: 2, name: "Vitamin C 1000mg", category: "Vitamins", price: 60.0, classification: "OTC", maxQtyPer30Days: null, stock: 150 },
+  { id: 3, name: "Augmentin 1g", category: "Antibiotics", price: 120.0, classification: "PRESCRIPTION_ONLY", maxQtyPer30Days: null, stock: 80 },
+  { id: 4, name: "Concor 5mg", category: "Heart", price: 95.0, classification: "PRESCRIPTION_ONLY", maxQtyPer30Days: null, stock: 60 },
+  { id: 5, name: "Tramadol 50mg", category: "Pain relief", price: 150.0, classification: "CONTROLLED", maxQtyPer30Days: 20, stock: 40 },
+  { id: 6, name: "Xanax 0.5mg", category: "Anxiety", price: 110.0, classification: "CONTROLLED", maxQtyPer30Days: 30, stock: 0 },
+];
+// Next steps add: prescriptions, cart, orders, auditLog ...

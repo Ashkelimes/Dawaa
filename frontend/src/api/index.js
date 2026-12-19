@@ -3,8 +3,11 @@
 // switching is just VITE_USE_MOCK in .env (default: mock).
 import * as mockAuthApi from "./mock/mockAuthApi";
 import * as realAuthApi from "./real/authApi";
+import * as mockCatalogApi from "./mock/mockCatalogApi";
+import * as realCatalogApi from "./real/catalogApi";
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 
 export const authApi = USE_MOCK ? mockAuthApi : realAuthApi;
-// Next steps add: catalogApi, prescriptionApi, orderApi, auditApi ...
+export const catalogApi = USE_MOCK ? mockCatalogApi : realCatalogApi;
+// Next steps add: prescriptionApi, orderApi, auditApi ...

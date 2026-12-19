@@ -1,13 +1,15 @@
 import { useState } from "react";
 import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
+import CatalogPage from "./pages/CatalogPage";
 import { setToken } from "./api/real/http";
 
-// App only decides which page to show. No router library: a logged-in user
-// gets HomePage, otherwise LoginPage. (Later pages are switched the same way.)
+// App only decides which page to show. No router library: two pieces of state
+// (session = who is logged in, page = which screen) pick the page.
 export default function App() {
   // session = { token, role, userId, email, trace } or null when logged out
   const [session, setSession] = useState(null);
+  const [page, setPage] = useState("home"); // "home" | "catalog" (more pages are added here)
 
   function handleLogin(newSession) {
     setToken(newSession.token); // http.js now adds "Authorization: Bearer ..." to every call
@@ -17,8 +19,10 @@ export default function App() {
   function handleLogout() {
     setToken(null);
     setSession(null);
+    setPage("home");
   }
 
   if (!session) return <LoginPage onLogin={handleLogin} />;
-  return <HomePage session={session} onLogout={handleLogout} />;
+  if (page === "catalog") return <CatalogPage onBack={() => setPage("home")} />;
+  return <HomePage session={session} onLogout={handleLogout} onNavigate={setPage} />;
 }
