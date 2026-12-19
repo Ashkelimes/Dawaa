@@ -16,4 +16,12 @@ export const drugs = [
   { id: 5, name: "Tramadol 50mg", category: "Pain relief", price: 150.0, classification: "CONTROLLED", maxQtyPer30Days: 20, stock: 40 },
   { id: 6, name: "Xanax 0.5mg", category: "Anxiety", price: 110.0, classification: "CONTROLLED", maxQtyPer30Days: 30, stock: 0 },
 ];
-// Next steps add: prescriptions, cart, orders, auditLog ...
+
+// Fields the UI uses from the Prescription Service's JSON. status: PENDING | APPROVED | REJECTED.
+// There is no EXPIRED status in the backend: the page computes it from validUntil.
+export const prescriptions = [
+  { id: 1, customerId: 1, originalFileName: "augmentin.jpg", contentType: "image/jpeg", uploadedAt: "2026-12-01T10:30:00", status: "APPROVED", reviewNote: null, validUntil: "2027-06-30", coveredDrugIds: [3] },
+  { id: 2, customerId: 1, originalFileName: "concor.pdf", contentType: "application/pdf", uploadedAt: "2026-09-20T09:00:00", status: "APPROVED", reviewNote: null, validUntil: "2026-10-01", coveredDrugIds: [4] },
+  { id: 3, customerId: 1, originalFileName: "blurry-scan.png", contentType: "image/png", uploadedAt: "2026-12-10T14:05:00", status: "REJECTED", reviewNote: "The image is too blurry to read. Please upload a clearer photo.", validUntil: null, coveredDrugIds: [] },
+];
+// Next steps add: cart, orders, auditLog ...

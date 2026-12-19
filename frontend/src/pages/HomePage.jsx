@@ -6,8 +6,7 @@ import TraceLabel from "../components/TraceLabel";
 const SCREENS = {
   CUSTOMER: [
     { label: "Catalog (UC-03)", page: "catalog" },
-    { label: "Upload prescription (UC-04)" },
-    { label: "My prescriptions (UC-05)" },
+    { label: "Prescriptions: upload and track (UC-04, UC-05)", page: "prescriptions" },
     { label: "Cart (UC-06)" },
     { label: "Checkout (UC-07)" },
     { label: "My orders (UC-08)" },

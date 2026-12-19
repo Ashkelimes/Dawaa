@@ -6,8 +6,12 @@ import * as realAuthApi from "./real/authApi";
 import * as mockCatalogApi from "./mock/mockCatalogApi";
 import * as realCatalogApi from "./real/catalogApi";
 
+import * as mockPrescriptionApi from "./mock/mockPrescriptionApi";
+import * as realPrescriptionApi from "./real/prescriptionApi";
+
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 
 export const authApi = USE_MOCK ? mockAuthApi : realAuthApi;
 export const catalogApi = USE_MOCK ? mockCatalogApi : realCatalogApi;
-// Next steps add: prescriptionApi, orderApi, auditApi ...
+export const prescriptionApi = USE_MOCK ? mockPrescriptionApi : realPrescriptionApi;
+// Next steps add: orderApi, auditApi ...

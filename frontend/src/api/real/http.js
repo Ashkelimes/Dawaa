@@ -8,11 +8,17 @@ export function setToken(newToken) {
   token = newToken;
 }
 
+export function getToken() {
+  return token;
+}
+
 // Returns { data, trace }. data = parsed JSON body, trace = X-Aspect-Trace header.
 // Throws ApiError for 4xx/5xx and when the server cannot be reached.
 export async function request(method, path, body) {
   const headers = {};
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  // A FormData body (file upload) is sent as is: the browser sets the multipart Content-Type itself.
+  const isForm = body instanceof FormData;
+  if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (token) headers["Authorization"] = "Bearer " + token;
 
   let response;
@@ -20,7 +26,7 @@ export async function request(method, path, body) {
     response = await fetch(BASE + path, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
   } catch (e) {
     throw new ApiError(0, "NETWORK", "Cannot reach the server");
