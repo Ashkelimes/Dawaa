@@ -2,7 +2,7 @@
 // The server rules are repeated here so mock mode refuses the same way.
 import ApiError from "../ApiError";
 import { getToken } from "../real/http";
-import { prescriptions } from "./mockData";
+import { prescriptions, addAudit } from "./mockData";
 
 const delay = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms));
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
@@ -64,6 +64,7 @@ export async function approvePrescription(id, drugIds, validUntil) {
   }
   const p = pendingOrFail(id);
   Object.assign(p, { status: "APPROVED", coveredDrugIds: [...drugIds], validUntil });
+  addAudit(currentUserId(), "PHARMACIST", "PRESCRIPTION_APPROVED", "Prescription " + id, "Prescription Service");
   return { data: { ...p }, trace: "RoleAuthorization: passed, ComplianceAudit: recorded" };
 }
 
@@ -72,6 +73,7 @@ export async function rejectPrescription(id, note) {
   if (!note || !note.trim()) throw invalid("A rejection needs a note that explains the reason");
   const p = pendingOrFail(id);
   Object.assign(p, { status: "REJECTED", reviewNote: note });
+  addAudit(currentUserId(), "PHARMACIST", "PRESCRIPTION_REJECTED", "Prescription " + id, "Prescription Service");
   return { data: { ...p }, trace: "RoleAuthorization: passed, ComplianceAudit: recorded" };
 }
 

@@ -13,3 +13,4 @@
 .note { margin-top: 0.25rem; font-size: 0.8rem; color: var(--muted); }
 .in-stock { color: var(--ok); }
 .out-of-stock { color: var(--bad); }
+.qty-input { width: 4.5rem; padding: 0.3rem; margin-right: 0.4rem; }

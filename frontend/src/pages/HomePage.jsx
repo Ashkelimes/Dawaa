@@ -7,12 +7,11 @@ const SCREENS = {
   CUSTOMER: [
     { label: "Catalog (UC-03)", page: "catalog" },
     { label: "Prescriptions: upload and track (UC-04, UC-05)", page: "prescriptions" },
-    { label: "Cart (UC-06)" },
-    { label: "Checkout (UC-07)" },
-    { label: "My orders (UC-08)" },
+    { label: "Cart and checkout (UC-06, UC-07)", page: "cart" },
+    { label: "My orders (UC-08)", page: "orders" },
   ],
   PHARMACIST: [{ label: "Pending prescriptions (UC-09)", page: "queue" }],
-  ADMIN: [{ label: "Drugs and stock (UC-10)", page: "admin-drugs" }, { label: "Audit log (UC-11)" }],
+  ADMIN: [{ label: "Drugs and stock (UC-10)", page: "admin-drugs" }, { label: "Audit log (UC-11)", page: "audit" }],
 };
 
 export default function HomePage({ session, onLogout, onNavigate }) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { catalogApi, USE_MOCK } from "../api";
+import { catalogApi, orderApi, USE_MOCK } from "../api";
 import ErrorBox from "../components/ErrorBox";
 import TraceLabel from "../components/TraceLabel";
 import "./CatalogPage.css";
@@ -11,7 +11,7 @@ const TYPE_LABEL = {
   CONTROLLED: "Controlled",
 };
 
-export default function CatalogPage({ onBack }) {
+export default function CatalogPage({ onBack, canShop }) {
   const [drugs, setDrugs] = useState([]);
   const [categories, setCategories] = useState([]); // for the dropdown, taken from the first full load
   const [name, setName] = useState("");
@@ -19,6 +19,8 @@ export default function CatalogPage({ onBack }) {
   const [trace, setTrace] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [qty, setQty] = useState({}); // { drugId: quantity typed in the box }
+  const [info, setInfo] = useState("");
 
   async function load(searchName, searchCategory) {
     setLoading(true);
@@ -53,6 +55,19 @@ export default function CatalogPage({ onBack }) {
     load("", "");
   }
 
+  // UC-06: add to cart. The Order Service refuses with NO_PRESCRIPTION, LIMIT_REACHED or NO_STOCK; ErrorBox shows why.
+  async function handleAdd(drug) {
+    setError(null);
+    setInfo("");
+    try {
+      const { trace } = await orderApi.addToCart(drug.id, Number(qty[drug.id] ?? 1));
+      setTrace(trace);
+      setInfo(drug.name + " added to your cart");
+    } catch (e) {
+      setError(e);
+    }
+  }
+
   return (
     <main className="catalog">
       <header>
@@ -75,6 +90,7 @@ export default function CatalogPage({ onBack }) {
       </form>
 
       <ErrorBox error={error} />
+      {info && <p className="info">{info}</p>}
       <TraceLabel trace={trace} />
       {loading && <p>Loading...</p>}
       {!loading && !error && drugs.length === 0 && <p>No medicines match your search.</p>}
@@ -82,7 +98,7 @@ export default function CatalogPage({ onBack }) {
       {drugs.length > 0 && (
         <table>
           <thead>
-            <tr><th>Name</th><th>Category</th><th>Price</th><th>Type</th><th>Availability</th></tr>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Type</th><th>Availability</th>{canShop && <th>Cart</th>}</tr>
           </thead>
           <tbody>
             {drugs.map((drug) => (
@@ -99,6 +115,18 @@ export default function CatalogPage({ onBack }) {
                 <td className={drug.stock > 0 ? "in-stock" : "out-of-stock"}>
                   {drug.stock > 0 ? "In stock" : "Out of stock"}
                 </td>
+                {canShop && (
+                  <td>
+                    <input
+                      className="qty-input"
+                      type="number"
+                      min="1"
+                      value={qty[drug.id] ?? 1}
+                      onChange={(e) => setQty({ ...qty, [drug.id]: e.target.value })}
+                    />
+                    <button className="link" disabled={drug.stock === 0} onClick={() => handleAdd(drug)}>Add</button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

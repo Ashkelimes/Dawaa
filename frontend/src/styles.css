@@ -106,7 +106,7 @@ header button.link { padding: 0.3rem 0.8rem; font-size: 0.9rem; }  /* Back to me
 
 .trace { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
 .trace-item { padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.8rem; background: var(--line); color: var(--ink); }
-.trace-item.passed, .trace-item.recorded, .trace-item.normal { background: var(--ok-bg); color: var(--ok); }
+.trace-item.passed, .trace-item.recorded, .trace-item.normal, .trace-item.released { background: var(--ok-bg); color: var(--ok); }
 .trace-item.blocked, .trace-item.failed { background: var(--bad-bg); color: var(--bad); }
 .trace-item.slow { background: #fdf0cf; color: #6b4a00; }
 

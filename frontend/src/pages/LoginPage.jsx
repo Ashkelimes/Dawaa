@@ -57,7 +57,7 @@ export default function LoginPage({ onLogin }) {
         </label>
         <label>
           Password
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input type="password" minLength={mode === "register" ? 8 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
 
         <ErrorBox error={error} />

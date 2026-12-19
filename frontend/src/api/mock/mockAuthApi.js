@@ -14,7 +14,7 @@ export async function login(email, password) {
 export async function register(fullName, email, password) {
   await delay();
   if (users.some((u) => u.email === email)) {
-    throw new ApiError(409, "EMAIL_TAKEN", "This email is already registered");
+    throw new ApiError(409, "EMAIL_ALREADY_EXISTS", "An account with this email already exists.");
   }
   users.push({ userId: users.length + 1, fullName, email, password, role: "CUSTOMER" });
   return { data: null, trace: null };
