@@ -229,4 +229,17 @@ class AuthIntegrationTest {
 
         assertEquals(before, userRepository.count());
     }
+
+    @Test
+    void publishesOpenApiDescription() throws Exception {
+
+        mockMvc.perform(
+                org.springframework.test.web.servlet.request
+                        .MockMvcRequestBuilders.get("/openapi.json")
+        )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.openapi").value("3.0.3"))
+                .andExpect(jsonPath("$.paths['/auth/register'].post").exists())
+                .andExpect(jsonPath("$.paths['/auth/login'].post").exists());
+    }
 }

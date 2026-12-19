@@ -14,8 +14,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-@AutoConfiguration
+@AutoConfiguration(beforeName = "org.springframework.boot.transaction.autoconfigure.TransactionAutoConfiguration")
 @ConditionalOnWebApplication(
         type = ConditionalOnWebApplication.Type.SERVLET
 )
@@ -94,4 +95,18 @@ public class DawaaAutoConfiguration {
             );
         }
     }
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = {
+            "org.springframework.transaction.annotation.EnableTransactionManagement",
+            "org.springframework.transaction.PlatformTransactionManager"
+    })
+    @ConditionalOnProperty(
+            name = "dawaa.audit.persistence-enabled",
+            havingValue = "true"
+    )
+    @EnableTransactionManagement(order = 7, proxyTargetClass = true)
+    static class AuditTransactionConfiguration {
+    }
+
 }

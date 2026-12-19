@@ -17,7 +17,7 @@ import org.springframework.http.HttpStatus;
 import java.time.Instant;
 
 @Aspect
-@Order(5)
+@Order(8)
 public class ComplianceAuditAspect {
 
     private final AuditWriter auditWriter;
