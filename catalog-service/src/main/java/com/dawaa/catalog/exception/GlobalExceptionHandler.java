@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.Map;
 
-@RestControllerAdvice
+@RestControllerAdvice(name = "catalogExceptionHandler")
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ApiException.class)

@@ -28,7 +28,7 @@
 
     <modules>
         <module>dawaa-common</module>
-        <module>eureka-server</module>
+        <module>eureka-server</module><module>catalog-service</module><module>prescription-service</module>
     </modules>
 
     <dependencyManagement>

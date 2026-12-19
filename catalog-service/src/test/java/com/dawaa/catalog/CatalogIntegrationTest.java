@@ -55,7 +55,7 @@ class CatalogIntegrationTest {
 
     @Test
     void adminAddsControlledDrugWithLimit() throws Exception {
-        mvc.perform(post("/drugs").header("X-User-Role", "ADMIN")
+        mvc.perform(post("/drugs").header("X-User-Id", "1").header("X-User-Role", "ADMIN")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Morphine\",\"category\":\"Pain\",\"price\":300,"
                                 + "\"classification\":\"CONTROLLED\",\"maxQtyPer30Days\":10,\"stock\":5}"))
@@ -65,7 +65,7 @@ class CatalogIntegrationTest {
 
     @Test
     void controlledDrugWithoutLimitIsRejected() throws Exception {
-        mvc.perform(post("/drugs").header("X-User-Role", "ADMIN")
+        mvc.perform(post("/drugs").header("X-User-Id", "1").header("X-User-Role", "ADMIN")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Morphine\",\"price\":300,\"classification\":\"CONTROLLED\"}"))
                 .andExpect(status().isUnprocessableContent());
@@ -73,7 +73,7 @@ class CatalogIntegrationTest {
 
     @Test
     void adminSetsStock() throws Exception {
-        mvc.perform(put("/drugs/" + panadol + "/stock").header("X-User-Role", "ADMIN")
+        mvc.perform(put("/drugs/" + panadol + "/stock").header("X-User-Id", "1").header("X-User-Role", "ADMIN")
                         .contentType(MediaType.APPLICATION_JSON).content("{\"quantity\":99}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.stock").value(99));

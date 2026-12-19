@@ -160,15 +160,15 @@ class PrescriptionIntegrationTest {
         mvc.perform(post("/prescriptions/" + b + "/reject").header("X-User-Id", "9").header("X-User-Role", "PHARMACIST")
                 .contentType(MediaType.APPLICATION_JSON).content("{\"note\":\"no\"}"));
 
-        mvc.perform(get("/audit").header("X-User-Role", "ADMIN"))
+        mvc.perform(get("/audit").header("X-User-Id", "1").header("X-User-Role", "ADMIN"))
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].actor").value("9"));
-        mvc.perform(get("/audit").param("action", "PRESCRIPTION_REJECTED").header("X-User-Role", "ADMIN"))
+        mvc.perform(get("/audit").param("action", "PRESCRIPTION_REJECTED").header("X-User-Id", "1").header("X-User-Role", "ADMIN"))
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].target").value("Prescription:" + b));
-        mvc.perform(get("/audit").param("from", LocalDate.now().plusDays(1).toString()).header("X-User-Role", "ADMIN"))
+        mvc.perform(get("/audit").param("from", LocalDate.now().plusDays(1).toString()).header("X-User-Id", "1").header("X-User-Role", "ADMIN"))
                 .andExpect(jsonPath("$.length()").value(0));
-        mvc.perform(get("/audit").header("X-User-Role", "PHARMACIST")).andExpect(status().isForbidden());
+        mvc.perform(get("/audit").header("X-User-Id", "1").header("X-User-Role", "PHARMACIST")).andExpect(status().isForbidden());
     }
 
     @Test
@@ -176,6 +176,6 @@ class PrescriptionIntegrationTest {
         long id = upload("1", "image/png", new byte[]{1});
         mvc.perform(post("/prescriptions/" + id + "/reject").header("X-User-Id", "9").header("X-User-Role", "PHARMACIST")
                 .contentType(MediaType.APPLICATION_JSON).content("{\"note\":\"\"}"));
-        mvc.perform(get("/audit").header("X-User-Role", "ADMIN")).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/audit").header("X-User-Id", "1").header("X-User-Role", "ADMIN")).andExpect(jsonPath("$.length()").value(0));
     }
 }
