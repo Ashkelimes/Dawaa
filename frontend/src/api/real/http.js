@@ -14,7 +14,7 @@ export function getToken() {
 
 // Returns { data, trace }. data = parsed JSON body, trace = X-Aspect-Trace header.
 // Throws ApiError for 4xx/5xx and when the server cannot be reached.
-export async function request(method, path, body) {
+export async function request(method, path, body, asBlob = false) {
   const headers = {};
   // A FormData body (file upload) is sent as is: the browser sets the multipart Content-Type itself.
   const isForm = body instanceof FormData;
@@ -33,6 +33,7 @@ export async function request(method, path, body) {
   }
 
   const trace = response.headers.get("X-Aspect-Trace"); // null until the aspects set it
+  if (response.ok && asBlob) return { data: await response.blob(), trace }; // file download (prescription image)
   const text = await response.text();
   let data = null;
   try {

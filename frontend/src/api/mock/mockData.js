@@ -23,5 +23,8 @@ export const prescriptions = [
   { id: 1, customerId: 1, originalFileName: "augmentin.jpg", contentType: "image/jpeg", uploadedAt: "2026-12-01T10:30:00", status: "APPROVED", reviewNote: null, validUntil: "2027-06-30", coveredDrugIds: [3] },
   { id: 2, customerId: 1, originalFileName: "concor.pdf", contentType: "application/pdf", uploadedAt: "2026-09-20T09:00:00", status: "APPROVED", reviewNote: null, validUntil: "2026-10-01", coveredDrugIds: [4] },
   { id: 3, customerId: 1, originalFileName: "blurry-scan.png", contentType: "image/png", uploadedAt: "2026-12-10T14:05:00", status: "REJECTED", reviewNote: "The image is too blurry to read. Please upload a clearer photo.", validUntil: null, coveredDrugIds: [] },
+  // two pending prescriptions of another customer (id 99), so the pharmacist queue is not empty
+  { id: 4, customerId: 99, originalFileName: "panadol-extra.jpg", contentType: "image/jpeg", uploadedAt: "2026-12-17T16:20:00", status: "PENDING", reviewNote: null, validUntil: null, coveredDrugIds: [] },
+  { id: 5, customerId: 99, originalFileName: "heart-medicine.png", contentType: "image/png", uploadedAt: "2026-12-18T09:40:00", status: "PENDING", reviewNote: null, validUntil: null, coveredDrugIds: [] },
 ];
 // Next steps add: cart, orders, auditLog ...

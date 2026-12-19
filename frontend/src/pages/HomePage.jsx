@@ -11,8 +11,8 @@ const SCREENS = {
     { label: "Checkout (UC-07)" },
     { label: "My orders (UC-08)" },
   ],
-  PHARMACIST: [{ label: "Pending prescriptions (UC-09)" }],
-  ADMIN: [{ label: "Drugs and stock (UC-10)" }, { label: "Audit log (UC-11)" }],
+  PHARMACIST: [{ label: "Pending prescriptions (UC-09)", page: "queue" }],
+  ADMIN: [{ label: "Drugs and stock (UC-10)", page: "admin-drugs" }, { label: "Audit log (UC-11)" }],
 };
 
 export default function HomePage({ session, onLogout, onNavigate }) {
