@@ -3,7 +3,7 @@ import { authApi, USE_MOCK } from "../api";
 import ErrorBox from "../components/ErrorBox";
 
 // UC-01 Register and UC-02 Log in on one page. "mode" switches the form.
-export default function LoginPage({ onLogin }) {
+export default function LoginPage({ onLogin, notice }) {
   const [mode, setMode] = useState("login"); // "login" | "register"
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -43,6 +43,7 @@ export default function LoginPage({ onLogin }) {
     <main className="login">
       <h1>Dawaa</h1>
       <p className="subtitle">Online pharmacy</p>
+      {notice && <p className="info">{notice}</p>}
 
       <form onSubmit={handleSubmit}>
         {mode === "register" && (
