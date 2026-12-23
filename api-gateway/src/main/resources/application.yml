@@ -1,0 +1,67 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  main:
+    web-application-type: reactive
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - "Path=/auth/register,/auth/login"
+                - "Method=POST"
+
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - "Path=/drugs,/drugs/{id},/drugs/{id}/stock"
+
+            - id: prescription-service
+              uri: lb://prescription-service
+              predicates:
+                - "Path=/prescriptions,/prescriptions/mine,/prescriptions/pending,/prescriptions/{id}/image,/prescriptions/{id}/approve,/prescriptions/{id}/reject"
+
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - "Path=/cart,/cart/items,/cart/items/{drugId},/checkout,/orders/mine"
+
+            - id: prescription-audit
+              uri: lb://prescription-service
+              predicates:
+                - "Path=/audit/prescriptions"
+                - "Method=GET"
+              filters:
+                - "SetPath=/audit"
+
+            - id: order-audit
+              uri: lb://order-service
+              predicates:
+                - "Path=/audit/orders"
+                - "Method=GET"
+              filters:
+                - "SetPath=/audit"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: "${EUREKA_URL:http://localhost:8761/eureka/}"
+
+dawaa:
+  jwt:
+    secret: "${DAWAA_JWT_SECRET}"
+
+  frontend:
+    origin: "${DAWAA_FRONTEND_ORIGIN:http://localhost:5173}"
