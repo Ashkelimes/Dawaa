@@ -31,6 +31,8 @@
         <module>eureka-server</module>
         <module>user-service</module>
         <module>api-gateway</module>
+        <module>catalog-service</module>
+        <module>prescription-service</module>
     </modules>
 
     <dependencyManagement>
