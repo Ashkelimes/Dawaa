@@ -1,0 +1,12 @@
+/* Styles for PrescriptionsPage only. Shared colours come from the variables in ../styles.css */
+.prescriptions { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+.prescriptions header { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.prescriptions header .link { margin-left: auto; }
+.upload { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
+.prescriptions table { width: 100%; border-collapse: collapse; background: #fff; }
+.prescriptions th, .prescriptions td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prescriptions th { font-size: 0.85rem; color: var(--muted); }
+.status { padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.8rem; background: var(--line); }
+.status.approved { background: var(--ok-bg); color: var(--ok); }
+.status.rejected { background: var(--bad-bg); color: var(--bad); }
+.status.pending, .status.expired { background: #fdf0cf; color: #6b4a00; }
