@@ -33,6 +33,8 @@
         <module>api-gateway</module>
         <module>catalog-service</module>
         <module>prescription-service</module>
+        <module>order-service</module>
+        <module>payment-gateway-mock</module>
     </modules>
 
     <dependencyManagement>
