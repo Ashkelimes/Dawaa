@@ -1,0 +1,16 @@
+/* Styles for CatalogPage only. Shared colours come from the variables in ../styles.css */
+.catalog { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+.catalog header { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.catalog header .link { margin-left: auto; }
+.search { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.search input { flex: 1; min-width: 12rem; }
+.catalog table { width: 100%; border-collapse: collapse; background: #fff; }
+.catalog th, .catalog td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.catalog th { font-size: 0.85rem; color: var(--muted); }
+.type { padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.8rem; background: var(--ok-bg); color: var(--ok); }
+.type.prescription_only { background: #fdf0cf; color: #6b4a00; }
+.type.controlled { background: var(--bad-bg); color: var(--bad); }
+.note { margin-top: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+.in-stock { color: var(--ok); }
+.out-of-stock { color: var(--bad); }
+.qty-input { width: 4.5rem; padding: 0.3rem; margin-right: 0.4rem; }
