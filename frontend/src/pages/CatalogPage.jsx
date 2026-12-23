@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { catalogApi, orderApi, USE_MOCK } from "../api";
+import ApiError from "../api/ApiError";
 import ErrorBox from "../components/ErrorBox";
 import TraceLabel from "../components/TraceLabel";
 import "./CatalogPage.css";
@@ -25,6 +26,7 @@ export default function CatalogPage({ onBack, canShop }) {
   async function load(searchName, searchCategory) {
     setLoading(true);
     setError(null);
+    setTrace(null);
     try {
       const { data, trace } = await catalogApi.searchDrugs(searchName, searchCategory);
       setDrugs(data);
@@ -59,8 +61,12 @@ export default function CatalogPage({ onBack, canShop }) {
   async function handleAdd(drug) {
     setError(null);
     setInfo("");
+    setTrace(null); // a refusal shows its own trace in ErrorBox
+    const quantity = Number(qty[drug.id] ?? 1);
+    // The server would silently round 1.5 down to 1
+    if (!Number.isInteger(quantity)) return setError(new ApiError(422, "INVALID_INPUT", "The quantity must be a whole number"));
     try {
-      const { trace } = await orderApi.addToCart(drug.id, Number(qty[drug.id] ?? 1));
+      const { trace } = await orderApi.addToCart(drug.id, quantity);
       setTrace(trace);
       setInfo(drug.name + " added to your cart");
     } catch (e) {

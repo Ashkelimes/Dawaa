@@ -19,6 +19,7 @@ export default function AuditPage({ onBack }) {
   async function load(f, t, a) {
     setLoading(true);
     setError(null);
+    setTrace(null);
     try {
       const result = await auditApi.findAudit(f, t, a);
       setRecords(result.data);

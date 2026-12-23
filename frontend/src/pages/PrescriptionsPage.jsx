@@ -51,6 +51,7 @@ export default function PrescriptionsPage({ onBack }) {
     event.preventDefault();
     setError(null);
     setInfo("");
+    setTrace(null);
     if (!file) return setError(new ApiError(0, "NO_FILE", "Choose a file first"));
     if (!ALLOWED_TYPES.includes(file.type)) {
       return setError(new ApiError(422, "INVALID_FILE", "Only JPG, PNG or PDF files are accepted"));

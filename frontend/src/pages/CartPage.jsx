@@ -31,6 +31,7 @@ export default function CartPage({ onBack }) {
 
   async function handleRemove(drugId) {
     setError(null);
+    setTrace(null);
     try {
       const { data } = await orderApi.removeFromCart(drugId);
       setCart(data);
@@ -44,6 +45,7 @@ export default function CartPage({ onBack }) {
     setBusy(true);
     setError(null);
     setOrder(null);
+    setTrace(null);
     try {
       const result = await orderApi.checkout(address);
       setOrder(result.data);
@@ -51,7 +53,6 @@ export default function CartPage({ onBack }) {
       setAddress("");
     } catch (e) {
       setError(e); // NO_PRESCRIPTION, LIMIT_REACHED, NO_STOCK, PAYMENT_FAILED ... with the aspect trace
-      setTrace(null);
     } finally {
       await load(); // a failed checkout leaves the cart as it was
       setBusy(false);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { catalogApi, USE_MOCK } from "../api";
+import ApiError from "../api/ApiError";
 import ErrorBox from "../components/ErrorBox";
 import TraceLabel from "../components/TraceLabel";
 import "./StaffPages.css";
@@ -52,6 +53,7 @@ export default function AdminDrugsPage({ onBack }) {
   async function run(call, message) {
     setError(null);
     setInfo("");
+    setTrace(null); // a refusal shows its own trace in ErrorBox
     try {
       const { trace } = await call();
       setTrace(trace);
@@ -62,6 +64,18 @@ export default function AdminDrugsPage({ onBack }) {
       setError(e);
       return false;
     }
+  }
+
+  async function handleSetStock(drug) {
+    const typed = stockEdit[drug.id] ?? String(drug.stock);
+    // An empty box must not count as 0: that would wipe the stock
+    if (typed.trim() === "" || !Number.isInteger(Number(typed))) {
+      setInfo("");
+      setTrace(null);
+      return setError(new ApiError(422, "INVALID_INPUT", "Stock must be a whole number"));
+    }
+    const ok = await run(() => catalogApi.setStock(drug.id, Number(typed)), "Stock updated");
+    if (ok) setStockEdit((edits) => ({ ...edits, [drug.id]: undefined })); // show the server's value again
   }
 
   async function handleSubmit(event) {
@@ -141,12 +155,7 @@ export default function AdminDrugsPage({ onBack }) {
                     value={stockEdit[d.id] ?? d.stock}
                     onChange={(e) => setStockEdit({ ...stockEdit, [d.id]: e.target.value })}
                   />
-                  <button
-                    className="link"
-                    onClick={() => run(() => catalogApi.setStock(d.id, Number(stockEdit[d.id] ?? d.stock)), "Stock updated")}
-                  >
-                    Set
-                  </button>
+                  <button className="link" onClick={() => handleSetStock(d)}>Set</button>
                 </td>
                 <td><button className="link" onClick={() => startEdit(d)}>Edit</button></td>
               </tr>
