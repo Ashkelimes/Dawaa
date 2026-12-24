@@ -1,0 +1,73 @@
+@startuml
+!include style.iuml
+hide empty members
+package "User Service" {
+ class AuthService {
+   +register()
+   +login()
+ }
+ class User <<entity>> {
+   id
+   fullName
+   email
+   passwordHash
+   role
+ }
+}
+package "Catalog Service" {
+ class DrugService {
+   +search(name, category)
+   +create(drug)
+   +update(id, drug)
+   +setStock(id, quantity)
+ }
+ class StockService {
+   +reserve(orderRef, items)
+   +release(orderRef)
+ }
+ class Drug <<entity>> {
+   id
+   name
+   category
+   price
+   classification
+   maxQtyPer30Days
+   stock
+ }
+ class Reservation <<entity>> {
+   orderRef
+   drugId
+   quantity
+   released
+ }
+ enum Classification {
+   OTC
+   PRESCRIPTION_ONLY
+   CONTROLLED
+ }
+}
+package "Prescription Service" {
+ class PrescriptionService {
+   +upload(customerId, file)
+   +pending()
+   +approve(id, pharmacistId, drugIds, validUntil)
+   +reject(id, pharmacistId, note)
+   +isCovered(customerId, drugId)
+ }
+ class Prescription <<entity>> {
+   id
+   customerId
+   status
+   validUntil
+   coveredDrugIds
+   reviewNote
+   +covers(drugId, today)
+ }
+}
+AuthService ..> User
+DrugService ..> Drug
+StockService ..> Drug
+StockService ..> Reservation
+Drug --> Classification
+PrescriptionService ..> Prescription
+@enduml

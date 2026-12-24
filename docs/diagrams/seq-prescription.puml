@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+autonumber
+actor Customer as C
+actor Pharmacist as P
+participant "API Gateway" as G
+participant "Prescription Service" as S
+participant "Aspects" as A
+C -> G : POST /prescriptions (file, JWT)
+G -> S : forward with X-User-Id, X-User-Role
+S -> A : RoleAuthorization (CUSTOMER)
+S -> S : save as PENDING
+S --> C : 201 Created
+P -> G : POST /prescriptions/{id}/approve (drugIds, validUntil)
+G -> S : forward
+S -> A : RoleAuthorization (PHARMACIST)
+S -> S : status = APPROVED
+S -> A : ComplianceAudit (PRESCRIPTION_APPROVED)
+A -> A : append audit record
+S --> P : 200 OK + X-Aspect-Trace
+@enduml

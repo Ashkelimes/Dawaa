@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+left to right direction
+actor Customer as C
+actor Pharmacist as P
+actor Administrator as A
+actor "Payment Gateway" as G <<system>>
+rectangle "Dawaa Online Pharmacy" {
+ usecase "UC-01 Register" as U1
+ usecase "UC-02 Log In" as U2
+ usecase "UC-03 Browse and Search Catalog" as U3
+ usecase "UC-04 Upload Prescription" as U4
+ usecase "UC-05 Track Prescriptions" as U5
+ usecase "UC-06 Add Medicine to Cart" as U6
+ usecase "UC-07 Check Out and Pay" as U7
+ usecase "UC-08 View Order History" as U8
+ usecase "UC-09 Review Prescription" as U9
+ usecase "UC-10 Manage Drugs and Stock" as U10
+ usecase "UC-11 View Compliance Audit Log" as U11
+}
+C --> U1
+C --> U2
+C --> U3
+C --> U4
+C --> U5
+C --> U6
+C --> U7
+C --> U8
+P --> U2
+P --> U9
+A --> U2
+A --> U10
+A --> U11
+U7 --> G
+@enduml
