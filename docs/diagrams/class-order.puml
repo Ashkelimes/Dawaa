@@ -17,6 +17,8 @@ package "Order Service" {
  class DispensingHistory {
    +quantityLast30Days()
  }
+ class PrescriptionAspect <<aspect>>
+ class DispensingLimitAspect <<aspect>>
  class CartItem <<entity>>
  class Order <<entity>> {
    orderRef
@@ -44,4 +46,6 @@ CheckoutService ..> Order
 PaymentService --> PaymentGatewayClient
 Order *-- "1..*" OrderItem
 DispensingHistory ..> Order
+PrescriptionAspect ..> PrescriptionClient
+DispensingLimitAspect ..> DispensingHistory
 @enduml

@@ -17,6 +17,14 @@ rectangle "Dawaa Online Pharmacy" {
  usecase "UC-09 Review Prescription" as U9
  usecase "UC-10 Manage Drugs and Stock" as U10
  usecase "UC-11 View Compliance Audit Log" as U11
+ usecase "Process Payment" as PP
+ usecase "Check Prescription Validity" as X1 <<extension>>
+ usecase "Enforce Dispensing Limit" as X2 <<extension>>
+ usecase "Record Compliance Audit" as X3 <<extension>>
+ usecase "Retry Payment" as X4 <<extension>>
+ usecase "Release Stock on Failure" as X5 <<extension>>
+ usecase "Authorize Role" as X6 <<extension>>
+ usecase "Monitor Performance" as X7 <<extension>>
 }
 C --> U1
 C --> U2
@@ -31,5 +39,20 @@ P --> U9
 A --> U2
 A --> U10
 A --> U11
-U7 --> G
+PP --> G
+U7 ..> PP : <<include>>
+U6 <.. X1 : <<extend>>
+U7 <.. X1 : <<extend>>
+U6 <.. X2 : <<extend>>
+U7 <.. X2 : <<extend>>
+U7 <.. X3 : <<extend>>
+U9 <.. X3 : <<extend>>
+PP <.. X4 : <<extend>>
+U7 <.. X5 : <<extend>>
+note bottom of X6
+ Authorize Role and Monitor
+ Performance extend many use
+ cases, so no arrows are drawn.
+end note
+X6 -[hidden]right- X7
 @enduml
