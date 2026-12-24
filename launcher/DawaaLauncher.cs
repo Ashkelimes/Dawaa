@@ -17,6 +17,8 @@ class DawaaLauncher
     const string PharmacistPassword = "Pharma-12345";
     const string AdminPassword = "Admin-12345";
     static string root;
+    static string pharmacistPassword = PharmacistPassword;   // replaced by what .env says
+    static string adminPassword = AdminPassword;
     static string docker = "docker";
 
     static int Main(string[] args)
@@ -32,6 +34,8 @@ class DawaaLauncher
 
             EnsureDockerRunning();
             EnsureEnvFile();
+            pharmacistPassword = FromEnv("DAWAA_PHARMACIST_PASSWORD", PharmacistPassword);
+            adminPassword = FromEnv("DAWAA_ADMIN_PASSWORD", AdminPassword);
 
             if (args.Length > 0 && args[0].ToLower() == "stop")
             {
@@ -52,8 +56,8 @@ class DawaaLauncher
             Say("");
             Say("Dawaa is ready:        " + Url);
             Say("Service registry:      http://localhost:8761");
-            Say("Pharmacist login:      pharmacist@dawaa.local  /  " + PharmacistPassword);
-            Say("Administrator login:   admin@dawaa.local  /  " + AdminPassword);
+            Say("Pharmacist login:      pharmacist@dawaa.local  /  " + pharmacistPassword);
+            Say("Administrator login:   admin@dawaa.local  /  " + adminPassword);
             Say("Customers register in the app.");
             Process.Start(Url);
 
@@ -145,6 +149,17 @@ class DawaaLauncher
         Say("Created .env with the demo passwords.");
     }
 
+    static string FromEnv(string name, string fallback)
+    {
+        foreach (string line in File.ReadAllLines(Path.Combine(root, ".env")))
+        {
+            if (!line.StartsWith(name + "=")) continue;
+            string value = line.Substring(name.Length + 1).Trim().Trim('"', '\'');
+            if (value != "") return value;
+        }
+        return fallback;
+    }
+
     static string Fetch(string url, string jsonBody)
     {
         try
@@ -184,7 +199,7 @@ class DawaaLauncher
                 if (!apps.Contains("<name>" + s + "</name>")) waitingFor += s + " ";
             if (waitingFor != "") continue;
             waitingFor = "login through the gateway";
-            string login = Fetch(Url + "/api/auth/login", "{\"email\":\"pharmacist@dawaa.local\",\"password\":\"" + PharmacistPassword + "\"}");
+            string login = Fetch(Url + "/api/auth/login", "{\"email\":\"pharmacist@dawaa.local\",\"password\":\"" + pharmacistPassword.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"}");
             if (login == null) continue;
             int at = login.IndexOf("\"token\":\"");
             if (at < 0) continue;
@@ -199,7 +214,8 @@ class DawaaLauncher
         Run(Compose + "ps");
         Run(Compose + "logs --tail 30 user-service api-gateway catalog-service");
         throw new Exception("Not ready after 5 minutes, still waiting for: " + waitingFor +
-            ". If the log shows a password error, .env does not match the existing database.");
+            ". If the log shows a password error, .env does not match the database created earlier: copy the old .env into this folder, " +
+            "or run  docker compose down -v  here (this ERASES the local Dawaa data) and start Dawaa.exe again.");
     }
 
     static bool FetchAuthorized(string url, string token)
