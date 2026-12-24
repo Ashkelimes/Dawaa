@@ -3,6 +3,19 @@
 One command starts the whole system: MySQL, Eureka, the API Gateway, the user, catalog, prescription and order
 services, the payment mock and the web app.
 
+## Demo: one click (Dawaa.exe)
+
+The demo PC needs **only Docker Desktop**. Double-click `Dawaa.exe` in the repository root: it starts Docker if needed,
+builds everything inside Docker, waits until the services can reach each other, and opens http://localhost:3000.
+
+- **Run it once on the demo PC while you have internet.** The first run downloads and builds everything. Later runs
+  reuse what was built.
+- Staff logins: `pharmacist@dawaa.local` / `Pharma-12345`, `admin@dawaa.local` / `Admin-12345`.
+  These apply when the exe creates `.env`; an existing `.env` is left as it is.
+- Stop: type `S` in its window, or run `Dawaa.exe stop`. Data is kept. For an empty database before the demo:
+  `docker compose down -v`.
+- Keep the exe inside the repository folder. To rebuild it after editing `launcher/DawaaLauncher.cs`, run `launcher\build.bat`.
+
 ## What starts
 
 | Container | Port on your PC | What it is |

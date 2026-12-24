@@ -1,0 +1,18 @@
+# Override used by Dawaa.exe: builds the jars and the web app INSIDE Docker,
+# so the demo PC needs only Docker Desktop (no JDK, Maven or Node).
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+x-demo-env: &demo-env
+  TZ: Africa/Cairo                                  # the prescription audit log stores local time without a zone
+  EUREKA_CLIENT_REGISTRYFETCHINTERVALSECONDS: "5"   # services learn about each other in seconds, not ~1 minute,
+  SPRING_CLOUD_LOADBALANCER_CACHE_TTL: "5s"         # so the first checkout after a start does not fail
+  EUREKA_SERVER_RESPONSECACHEUPDATEINTERVALMS: "3000"
+
+services:
+  eureka-server:        { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  api-gateway:          { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  user-service:         { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  catalog-service:      { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  prescription-service: { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  order-service:        { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  payment-gateway:      { build: { dockerfile: docker/Dockerfile.demo }, environment: *demo-env }
+  frontend:             { build: { dockerfile: docker/frontend/Dockerfile.demo } }

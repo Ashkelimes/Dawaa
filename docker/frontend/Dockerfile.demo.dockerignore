@@ -1,0 +1,5 @@
+*
+!frontend
+!docker/frontend/nginx.conf
+frontend/node_modules
+frontend/dist

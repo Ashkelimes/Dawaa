@@ -1,0 +1,11 @@
+# All modules are built once in the first stage (Docker reuses it for every service);
+# SERVICE then picks which jar goes into the final image.
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q clean package -DskipTests
+
+FROM eclipse-temurin:17-jre
+ARG SERVICE
+COPY --from=build /src/${SERVICE}/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
