@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+autonumber
+actor Customer as C
+participant "CartService\n(proxy)" as S
+participant "Prescription\nAspect" as PA
+participant "Dispensing\nLimit Aspect" as DA
+participant "Catalog\nService" as CAT
+participant "Prescription\nService" as RX
+C -> S : addToCart(drugId, qty)
+S -> PA : before
+PA -> CAT : getDrug(drugId)
+alt not OTC
+ PA -> RX : coverage(customerId, drugId)
+ PA --> C : 403 NO_PRESCRIPTION (if not covered)
+end
+S -> DA : before
+DA -> CAT : getDrug(drugId)
+alt CONTROLLED
+ DA -> DA : bought in 30 days + in cart + qty > limit?
+ DA --> C : 409 LIMIT_REACHED (if exceeded)
+end
+S -> CAT : getDrug(drugId) (stock check)
+S --> C : 200 cart + X-Aspect-Trace
+@enduml

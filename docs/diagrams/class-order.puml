@@ -1,0 +1,47 @@
+@startuml
+!include style.iuml
+hide empty members
+package "Order Service" {
+ class CartService {
+   +addToCart(customerId, drugId, qty)
+   +removeFromCart()
+   +getCart()
+ }
+ class CheckoutService {
+   +checkout(customerId, address)
+   +orderHistory(customerId)
+ }
+ class PaymentService {
+   +charge(orderRef, amount)
+ }
+ class DispensingHistory {
+   +quantityLast30Days()
+ }
+ class CartItem <<entity>>
+ class Order <<entity>> {
+   orderRef
+   customerId
+   deliveryAddress
+   totalAmount
+   paymentRef
+   createdAt
+ }
+ class OrderItem <<entity>> {
+   drugId
+   drugName
+   quantity
+   unitPrice
+ }
+ interface CatalogClient <<Feign>>
+ interface PrescriptionClient <<Feign>>
+ interface PaymentGatewayClient <<Feign>>
+}
+CartService ..> CartItem
+CartService ..> CatalogClient
+CheckoutService --> PaymentService
+CheckoutService ..> CatalogClient
+CheckoutService ..> Order
+PaymentService --> PaymentGatewayClient
+Order *-- "1..*" OrderItem
+DispensingHistory ..> Order
+@enduml

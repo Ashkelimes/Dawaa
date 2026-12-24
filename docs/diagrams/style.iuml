@@ -1,0 +1,13 @@
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam backgroundColor white
+skinparam ArrowColor #3b4a6b
+skinparam ClassBorderColor #3b4a6b
+skinparam ClassBackgroundColor #eef2fb
+skinparam ComponentBackgroundColor #eef2fb
+skinparam ComponentBorderColor #3b4a6b
+skinparam ParticipantBackgroundColor #eef2fb
+skinparam ParticipantBorderColor #3b4a6b

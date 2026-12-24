@@ -1,0 +1,173 @@
+# Starts the whole Dawaa system: MySQL, Eureka, API Gateway, five services and the web app.
+# Before the first run, see docker/README.md (build the jars, build the frontend, create .env).
+name: dawaa
+
+# Settings shared by every Spring Boot service
+x-service-env: &service-env
+  EUREKA_URL: http://eureka-server:8761/eureka/
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"   # register with the container IP, which other containers can reach
+  JAVA_TOOL_OPTIONS: "-Xmx300m"               # keeps eight JVMs within a normal laptop's memory
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}     # read by docker/mysql/02-create-users.sh
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql:/docker-entrypoint-initdb.d:ro           # *.sql and *.sh files run once on first start
+    ports:
+      - "3307:3306"      # 3307 on your PC, so it does not clash with a MySQL you installed yourself
+    healthcheck:
+      # -h 127.0.0.1 (TCP) only answers when the real server is up, not the temporary one used during init
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  eureka-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: eureka-server
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
+    ports:
+      - "8761:8761"
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: api-gateway
+    environment:
+      <<: *service-env
+      DAWAA_JWT_SECRET: ${DAWAA_JWT_SECRET:?Set DAWAA_JWT_SECRET in .env}
+      DAWAA_FRONTEND_ORIGIN: http://localhost:3000
+    depends_on:
+      - eureka-server
+    restart: on-failure
+    ports:
+      - "8080:8080"
+
+  user-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: user-service
+    environment:
+      <<: *service-env
+      DAWAA_USER_DB_URL: jdbc:mysql://mysql:3306/dawaa_user?allowPublicKeyRetrieval=true&useSSL=false
+      DAWAA_USER_DB_USERNAME: user_svc
+      DAWAA_USER_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DAWAA_JWT_SECRET: ${DAWAA_JWT_SECRET:?Set DAWAA_JWT_SECRET in .env}
+      DAWAA_PHARMACIST_PASSWORD: ${DAWAA_PHARMACIST_PASSWORD:?Set DAWAA_PHARMACIST_PASSWORD in .env}
+      DAWAA_ADMIN_PASSWORD: ${DAWAA_ADMIN_PASSWORD:?Set DAWAA_ADMIN_PASSWORD in .env}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+    ports:
+      - "8081:8081"
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: catalog-service
+    environment:
+      <<: *service-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dawaa_catalog?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: catalog_svc
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+    ports:
+      - "8082:8082"
+
+  prescription-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: prescription-service
+    environment:
+      <<: *service-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dawaa_prescription?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: prescription_svc
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DAWAA_UPLOAD_DIR: /data/uploads       # uploaded prescription images; kept in a volume
+    volumes:
+      - prescription-uploads:/data/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+    ports:
+      - "8083:8083"
+
+  order-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: order-service
+    environment:
+      <<: *service-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dawaa_order?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: order_svc
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DAWAA_REGULATION_PRESCRIPTION_ENABLED: "true"
+      DAWAA_REGULATION_DISPENSING_LIMIT_ENABLED: "true"
+      DAWAA_REGULATION_COMPLIANCE_AUDIT_ENABLED: "true"
+      DAWAA_PERFORMANCE_THRESHOLD_MS: "500"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    restart: on-failure
+    ports:
+      - "8084:8084"
+
+  payment-gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: payment-gateway-mock
+    environment:
+      <<: *service-env
+      GATEWAY_FAILURE_RATE: ${GATEWAY_FAILURE_RATE:-0.0}
+    depends_on:
+      - eureka-server
+    restart: on-failure
+    ports:
+      - "8085:8085"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    depends_on:
+      - api-gateway
+    ports:
+      - "3000:80"      # open http://localhost:3000
+
+volumes:
+  mysql-data:
+  prescription-uploads:
+

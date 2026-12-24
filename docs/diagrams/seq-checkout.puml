@@ -1,0 +1,27 @@
+@startuml
+!include style.iuml
+autonumber
+actor Customer as C
+participant "CheckoutService\n(proxy)" as S
+participant "Catalog\nService" as CAT
+participant "PaymentService\n(proxy)" as PAY
+participant "Payment\nGateway" as PG
+participant "Aspects" as A
+C -> S : checkout(address)
+S -> A : role, prescription and limit checks again
+S -> CAT : reserve(orderRef, items)
+S -> PAY : charge(orderRef, total)
+loop PaymentRetry: up to 3 attempts (200 ms, 400 ms)
+ PAY -> PG : POST /charge
+end
+alt payment succeeds
+ S -> S : save order, empty cart
+ S -> A : ComplianceAudit (DISPENSE), same transaction
+ S --> C : 201 Created
+else every attempt fails
+ S -> S : transaction rolls back
+ S -> A : StockCompensation (after throwing)
+ A -> CAT : release(orderRef)
+ S --> C : 402 PAYMENT_FAILED
+end
+@enduml

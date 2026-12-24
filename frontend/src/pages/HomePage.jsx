@@ -29,7 +29,7 @@ export default function HomePage({ session, onLogout, onNavigate }) {
       </header>
 
       <h2>Logged in as {session.role.toLowerCase()}</h2>
-      <p>Screens for this role (plain text = still to build):</p>
+      <p>Screens for this role:</p>
       <ul>
         {SCREENS[session.role].map((screen) => (
           <li key={screen.label}>

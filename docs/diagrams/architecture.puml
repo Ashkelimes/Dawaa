@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 40
+
+actor "Customer, pharmacist, admin" as U
+component "Web app (React, nginx :3000)" as W
+component "API Gateway :8080\nchecks the JWT" as G
+node "Eureka registry :8761\nall services register here" as E
+
+package "Business services (each uses dawaa-common)" as BS {
+  component "User :8081" as US
+  component "Catalog :8082" as CS
+  component "Prescription :8083" as PS
+  component "Order :8084" as OS
+}
+
+component "Mock payment :8085" as PG
+database "MySQL\none database per service" as DB
+
+U --> W
+W --> G : REST / JSON
+G ..> E : discover
+G --> US
+G --> CS
+G --> PS
+G --> OS
+OS -left-> PS : Feign
+PS -[hidden]left-> CS
+OS --> CS : Feign
+OS --> PG : Feign
+US -[hidden]down-> DB
+BS --> DB
+@enduml

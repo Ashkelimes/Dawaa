@@ -1,0 +1,46 @@
+@startuml
+!include style.iuml
+left to right direction
+hide empty members
+package "dawaa-common" {
+ class PerformanceMonitorAspect <<aspect>> {
+   @Order(0) @Around
+ }
+ class RoleAuthorizationAspect <<aspect>> {
+   @Order(1) @Before
+ }
+ class ComplianceAuditAspect <<aspect>> {
+   @Order(8) @AfterReturning
+ }
+}
+package "Order Service aspects" {
+ class PrescriptionAspect <<aspect>> {
+   @Order(2) @Before
+ }
+ class DispensingLimitAspect <<aspect>> {
+   @Order(3) @Before
+ }
+ class PaymentRetryAspect <<aspect>> {
+   @Order(4) @Around
+ }
+ class StockCompensationAspect <<aspect>> {
+   @Order(6) @AfterThrowing
+ }
+}
+class "service methods\n(com.dawaa..service)" as ALL
+class "@RequiresRole methods" as RR
+class "CartService.addToCart" as ADD
+class "CheckoutService.checkout" as CO
+class "PaymentService.charge" as CH
+class "PrescriptionService\napprove / reject" as AR
+PerformanceMonitorAspect ..> ALL
+RoleAuthorizationAspect ..> RR
+PrescriptionAspect ..> ADD
+PrescriptionAspect ..> CO
+DispensingLimitAspect ..> ADD
+DispensingLimitAspect ..> CO
+PaymentRetryAspect ..> CH
+StockCompensationAspect ..> CO
+ComplianceAuditAspect ..> CO
+ComplianceAuditAspect ..> AR
+@enduml
