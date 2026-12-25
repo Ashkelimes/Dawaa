@@ -22,10 +22,10 @@ git clone https://github.com/Ashkelimes/Dawaa.git
 cd Dawaa
 ```
 
-(or **Code > Download ZIP** on GitHub and unzip it). If you received the project as a zip file, unzip it and open the
-`Dawaa` folder.
+(or **Code > Download ZIP** on GitHub and unzip it). If you received the project as a `.7z` or zip archive, extract it and
+open the `Dawaa` folder.
 
-**Windows, submitted zip only:** the zip does not include `Dawaa.exe`, because file-sharing services may block programs.
+**Windows, submitted archive only:** the archive does not include `Dawaa.exe`, because file-sharing services may block programs.
 Double-click `launcher\build.bat` once to create it in the `Dawaa` folder. It uses the C# compiler that comes with Windows,
 so nothing needs to be installed.
 
