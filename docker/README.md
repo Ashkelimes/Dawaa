@@ -14,7 +14,8 @@ builds everything inside Docker, waits until the services can reach each other, 
   These apply when the exe creates `.env`; an existing `.env` is left as it is.
 - Stop: type `S` in its window, or run `Dawaa.exe stop`. Data is kept. For an empty database before the demo:
   `docker compose down -v`.
-- Keep the exe inside the repository folder. To rebuild it after editing `launcher/DawaaLauncher.cs`, run `launcher\build.bat`.
+- Keep the exe inside the repository folder. If it is missing (the submitted archive does not include it), or after editing
+  `launcher/DawaaLauncher.cs`, run `launcher\build.bat` to create it.
 
 ## What starts
 
